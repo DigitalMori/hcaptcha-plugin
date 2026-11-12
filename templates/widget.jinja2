@@ -1,0 +1,32 @@
+<div class="zen-captcha flex justify-center" data-captcha-provider="hcaptcha" data-captcha-action="{{ captcha_action }}">
+    <div id="zenHcaptcha-{{ captcha_action }}" class="min-h-[78px]"></div>
+</div>
+<script nonce="{{ script_nonce() }}">
+(function () {
+    const action = {{ captcha_action | tojson }};
+    const siteKey = {{ hcaptcha_site_key | tojson }};
+    const nonce = {{ script_nonce() | tojson }};
+    const lang = {{ (current_locale or '') | tojson }};
+    const base = {{ hcaptcha_script_url | tojson }};
+    if (!window.ZenCaptcha) return;
+
+    const src = base + '?render=explicit&recaptchacompat=off' + (lang ? '&hl=' + encodeURIComponent(lang) : '');
+    const container = document.getElementById('zenHcaptcha-' + action);
+    let widgetId = null;
+    const ready = ZenCaptcha.loadScript(src, { nonce }).then(() => {
+        widgetId = window.hcaptcha.render(container, {
+            sitekey: siteKey,
+            theme: ZenCaptcha.prefersDark() ? 'dark' : 'light',
+        });
+    });
+    ZenCaptcha.register(action, {
+        async getToken() {
+            await ready;
+            return window.hcaptcha.getResponse(widgetId) || null;
+        },
+        reset() {
+            if (widgetId !== null) window.hcaptcha.reset(widgetId);
+        },
+    });
+})();
+</script>
