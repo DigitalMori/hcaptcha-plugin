@@ -55,4 +55,8 @@ class HcaptchaProvider:
         data = {"secret": self._config.secret_key, "response": token, "sitekey": self._config.site_key}
         if remote_ip:
             data["remoteip"] = remote_ip
-        return self._client.post(HCAPTCHA_VERIFY_URL, data).get("success") is True
+        result = self._client.post(HCAPTCHA_VERIFY_URL, data)
+        if result.get("success") is not True:
+            return False
+        from app.core.captcha import is_expected_captcha_hostname
+        return is_expected_captcha_hostname(result.get("hostname"))
