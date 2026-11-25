@@ -1,0 +1,10 @@
+{
+  "hCaptcha Site Key": "Chiave del sito hCaptcha",
+  "Public site key from the hCaptcha dashboard.": "Chiave pubblica del sito dalla dashboard di hCaptcha.",
+  "hCaptcha Secret Key": "Chiave segreta hCaptcha",
+  "Account secret used by the server to verify responses. Stored encrypted.": "Segreto dell'account usato dal server per verificare le risposte. Salvato cifrato.",
+  "Protect Login": "Proteggi il login",
+  "Require hCaptcha on storefront and backoffice login.": "Richiedi hCaptcha al login dello store e del backoffice.",
+  "Protect Registration": "Proteggi la registrazione",
+  "Require hCaptcha on customer registration.": "Richiedi hCaptcha alla registrazione dei clienti."
+}
