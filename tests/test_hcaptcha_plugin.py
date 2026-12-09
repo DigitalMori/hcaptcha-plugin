@@ -48,3 +48,11 @@ def test_hcaptcha_binds_token_to_site_key():
 def test_hcaptcha_rejects_unsuccessful_response():
     provider = HcaptchaProvider(HcaptchaConfig(site_key="s", secret_key="k"), _siteverify_client({"success": False}))
     assert provider.verify("tok", "login") is False
+
+
+def test_secret_setting_is_a_password_field_the_core_encrypts():
+    from app.core.security import is_sensitive_key
+    from app.plugins.hcaptcha.plugin import HcaptchaPlugin
+
+    field = next(item for item in HcaptchaPlugin().get_extra_settings_schema() if item["key"] == "hcaptcha_secret_key")
+    assert field["type"] == "password" and is_sensitive_key("hcaptcha_secret_key")

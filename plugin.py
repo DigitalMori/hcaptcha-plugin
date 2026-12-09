@@ -27,7 +27,7 @@ class HcaptchaPlugin(BasePlugin):
             {
                 "key": "hcaptcha_secret_key",
                 "label": N_("hCaptcha Secret Key"),
-                "type": "text",
+                "type": "password",
                 "default": "",
                 "description": N_("Account secret used by the server to verify responses. Stored encrypted."),
             },
